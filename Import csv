@@ -1,0 +1,19 @@
+import csv
+
+def count_cybersecurity_rows(file_path):
+    """
+    Reads a CSV file and counts the number of rows 
+    that contain the word 'cybersecurity' (case-insensitive).
+    """
+    count = 0
+    
+    with open(file_path, mode='r', encoding='utf-8') as file:
+        reader = csv.reader(file)
+        
+        for row in reader:
+            # Join all columns into a single lowercase string to check for the keyword
+            row_text = " ".join(row).lower()
+            if "cybersecurity" in row_text:
+                count += 1
+                
+    return count
